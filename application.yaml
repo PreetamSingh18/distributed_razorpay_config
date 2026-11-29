@@ -9,12 +9,18 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false       # you haven't set it, so it defaults to true
+
   datasource:
     hikari:
-      maximum-pool-size: 5
+      maximum-pool-size: 20
+      minimum-idle: 20        # fixed-size pool, no resizing under spikes
+      connection-timeout: 10000
+      max-lifetime: 1500000   # keep below any DB/proxy timeout
     username: admin
     password: password
     driver-class-name: org.postgresql.Driver
+    
   data:
     redis:
       host: localhost
